@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Orbit Courier</title>
+<style>
+:root {
+  color-scheme: dark;
+  --text: #f4f8ff;
+  --muted: #cddbef;
+  --surface: #14233b;
+  --field: #0d192d;
+  --line: #567393;
+  --accent: #a4f7d9;
+  --accent-ink: #09233a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #203452, #0a1122 70%);
+  color: var(--text);
+  font: 16px/1.45 system-ui, sans-serif;
+}
+main { width: min(100%, 1240px); margin: auto; padding: 24px clamp(8px, 3vw, 28px); }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--accent);
+  font-size: .84rem;
+  font-weight: 750;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.brand-mark { font-size: 1.16rem; line-height: 1; }
+#app {
+  min-width: 0;
+  padding: clamp(8px, 3vw, 32px);
+  margin-top: 14px;
+  border: 1px solid #456080;
+  border-radius: clamp(12px, 3vw, 24px);
+  background: var(--surface);
+}
+h1, h2 { line-height: 1.12; margin: 0 0 .55rem; }
+h1 { font-size: clamp(2rem, 6vw, 3.5rem); letter-spacing: -.045em; }
+h2 { font-size: clamp(1.35rem, 3.6vw, 1.9rem); }
+p { margin: .6rem 0 1rem; color: var(--muted); }
+small { color: #bdcde2; }
+button, input, select { font: inherit; }
+button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled { opacity: .52; cursor: default; }
+:where(button, input, select, summary):focus-visible { outline: 2px solid #ffc072; outline-offset: 2px; }
+.entry-hero p { max-width: 58ch; margin-bottom: 0; }
+.entry-columns { display: grid; gap: 26px; margin-top: 24px; }
+.entry-guide, .registration { min-width: 0; }
+.sets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0 0 24px; }
+.set-card {
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  border: 1px solid #395670;
+  border-radius: 10px;
+  background: #1c344d;
+  color: #d9e8fa;
+  font-size: .83rem;
+}
+.set-card strong { color: var(--text); font-size: .86rem; }
+.entry-guide h2, .registration h2 { font-size: 1.25rem; letter-spacing: -.015em; }
+.steps { margin: 10px 0 0; padding: 0; list-style: none; }
+.steps li { display: grid; grid-template-columns: 29px minmax(0, 1fr); gap: 10px; padding: 10px 0; }
+.steps li + li { border-top: 1px solid #30455e; }
+.step-count {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 8px;
+  background: #223c50;
+  color: var(--accent);
+  font-size: .8rem;
+  font-weight: 700;
+}
+.steps strong { display: block; }
+.steps p { margin: 2px 0 0; font-size: .9rem; }
+.step-key {
+  padding: 1px 5px;
+  border: 1px solid #58728d;
+  border-radius: 4px;
+  color: var(--text);
+  font: inherit;
+  font-size: .78rem;
+}
+.participation, .registration-intro, .privacy-note { margin: 12px 0 0; font-size: .85rem; }
+.registration-intro { margin: 0 0 14px; }
+.privacy-note { margin-top: 10px; }
+.intake { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+label { display: block; min-width: 0; font-weight: 650; }
+input:not([type=checkbox]), select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 8px;
+  color: var(--text);
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 1rem;
+}
+input::placeholder { color: #a9b9cf; opacity: 1; }
+input[type=checkbox] { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+input[type=range] { accent-color: var(--accent); }
+[hidden] { display: none !important; }
+.full { grid-column: 1 / -1; }
+.scale { display: flex; justify-content: space-between; gap: 6px; }
+.intake output { float: right; color: var(--accent); }
+.consent { display: flex; gap: 10px; align-items: center; min-height: 44px; }
+details { margin-top: 16px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+details button { margin-top: 8px; }
+summary { cursor: pointer; min-height: 32px; }
+.screen { text-align: center; }
+.trial-head { max-width: 780px; margin: 0 auto 14px; }
+.trial-head small { display: block; color: var(--accent); font-weight: 700; letter-spacing: .09em; }
+.screen h2 { margin: 0 0 8px; }
+.symbols {
+  display: grid;
+  place-items: center;
+  min-height: clamp(70px, 18vw, 108px);
+  font-size: clamp(2.75rem, 12vw, 4rem);
+  font-weight: 700;
+}
+progress { display: block; width: 100%; height: 8px; margin: 6px 0 12px; accent-color: var(--accent); }
+.word-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-size), minmax(0, 1fr));
+  gap: 5px;
+  width: min(100%, 460px);
+  margin: 0 auto;
+}
+.cell {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: clamp(44px, 8vw, 56px);
+  padding: 2px;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--field);
+  color: var(--text);
+  font-size: clamp(.75rem, 2.3vw, 1rem);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.cell.lit, .cell.placed, .bank [aria-pressed=true] { background: var(--accent); color: var(--accent-ink); }
+.cell span { color: #b4c3d2; font-size: .75rem; }
+.recall-help { margin: 0 auto 10px; font-size: .9rem; }
+.recall-layout { display: grid; gap: 8px; max-width: 460px; margin: 0 auto; }
+.recall-sidebar { min-width: 0; }
+.recall-sidebar h3 { margin: 0 0 8px; font-size: 1rem; text-align: left; }
+.bank { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.bank button { background: #243e5b; color: var(--text); border-color: #587a98; padding: 4px 1px; font-size: clamp(.75rem, 2.4vw, .95rem); overflow-wrap: anywhere; }
+#recall-status { margin: 6px 0; min-height: 1.35em; color: var(--accent); font-size: .88rem; }
+#recall-timer { margin: 0 0 6px; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+#recall-timer[data-low] { color: #ffc9aa; }
+.time-up { color: #ffc9aa; }
+#submit-recall { width: 100%; }
+.parity-actions, .result-actions { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.parity-actions { width: min(100%, 420px); margin: auto; }
+.parity-actions button { min-height: 52px; }
+.key-hint { margin-inline-start: .4rem; color: #224854; font-size: .8em; }
+.trial-score { max-width: 230px; margin: 18px auto; padding: 14px; background: var(--field); border: 1px solid #456080; border-radius: 12px; text-align: center; }
+.trial-score strong { display: block; color: var(--accent); font-size: 2rem; font-variant-numeric: tabular-nums; }
+.trial-score span { font-size: .92rem; }
+@media (pointer: coarse) {
+  .parity-actions .key-hint { display: none; }
+}
+@media (max-width: 560px) {
+  main { padding-top: 10px; }
+  #app { margin-top: 8px; }
+  .intake, .result-actions { grid-template-columns: minmax(0, 1fr); }
+  .entry-columns { margin-top: 18px; gap: 18px; }
+  .set-card { font-size: .72rem; padding: 6px; }
+  .set-card strong { font-size: .75rem; }
+  .registration { padding-top: 14px; border-top: 1px solid #395670; }
+  .screen h2 { margin-bottom: 6px; }
+  progress { margin-bottom: 8px; }
+}
+@media (max-width: 360px) {
+  .word-grid { gap: 3px; }
+}
+@media (min-width: 740px) {
+  .recall-layout { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); max-width: 780px; gap: 18px; align-items: start; }
+  .recall-sidebar { padding: 14px; border: 1px solid #3d5871; border-radius: 12px; background: var(--field); }
+  .bank { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 850px) {
+  .bank { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 920px) {
+  main { padding: 32px 32px 44px; }
+  #app { margin-top: 20px; padding: 34px clamp(30px, 3.3vw, 48px); box-shadow: 0 22px 58px #050b174f; }
+  .entry-hero h1 { font-size: clamp(3.35rem, 5vw, 4.5rem); }
+  .entry-hero p { font-size: 1.02rem; }
+  .entry-columns { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(22px, 3.2vw, 48px); align-items: start; }
+  .sets { gap: 8px; }
+  .registration { padding: 20px; border: 1px solid #3d5871; border-radius: 16px; background: #101e32; }
+  .screen { padding: 6px 0 16px; }
+  .trial-head { margin-bottom: 18px; }
+  .recall-sidebar { padding: 16px; }
+}
+.submission { margin: 18px 0; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--field); }
+.submission button { width: 100%; }
+.submission p { margin: 8px 0 0; }
+.submission [data-state="success"] { color: var(--accent); }
+.submission [data-state="error"] { color: #ffc9aa; }
+#start-status { margin: 0; color: #ffc9aa; font-size: .9rem; }
+#start-status:empty { display: none; }
+.finish { max-width: 680px; margin: 0 auto; }
+.finish h1, .finish-score { text-align: center; }
+.finish-score h2 { font-size: 1rem; }
+.finish-score .trial-score { margin-top: 8px; }
+.participant-id { overflow-wrap: anywhere; }
+.result-actions button, .return-button { background: #203a55; color: var(--text); border-color: #587693; }
+.return-button { margin-top: 10px; }
+@media (hover: hover) {
+  button:not(:disabled):hover { filter: brightness(1.12); }
+}
+</style>
+<main><header class="brand"><span class="brand-mark" aria-hidden="true">✦</span> Orbit Courier</header><section id="app"></section></main>
+<script type="module">
+import { trialColumns, formatTrial } from './trial-csv.js';
+const app = document.querySelector('#app');
+const pilot = new URLSearchParams(location.search).has('pilot');
+const fixationMs=533;
+const encodingMs=2000;
+const recallLimitMs=10000;
+const promptMs=833;
+const previousConditionNames=['Baseline 4s','Odd/even 4s','Odd/even 8s'];
+const conditions = [
+  {name:'Baseline 2667 ms',delay:2667,interference:false},
+  {name:'Odd/even 2667 ms',delay:2667,interference:true},
+  {name:'Odd/even 5333 ms',delay:5333,interference:true}
+];
+const nouns = 'apple anchor balloon basket bell bottle bread brush button candle carrot castle chair clock cloud coin comb cookie cup drum feather flower fork frog glass glove hammer hat house kettle key kite ladder leaf lemon map mirror moon mug needle orange owl paint panda peach pencil piano pillow plate rabbit radio ring robot rope scarf shell shoe spoon star stool tiger tomato train truck turtle vase whistle window zebra'.split(' ');
+const rows = [];
+let id, intake, plan, index = 0, running = false, interrupted = false;
+function shuffle(items) {
+  const out = [...items];
+  for (let i=out.length-1;i>0;i--) {
+    const j=Math.floor(Math.random()*(i+1));
+    [out[i],out[j]]=[out[j],out[i]];
+  }
+  return out;
+}
+const wait = ms => new Promise(resolve=>setTimeout(resolve,Math.max(0,ms)));
+const setNumber = index => index < 2 ? 1 : Math.floor((index-2)/10)+1;
+const cellName = (i,size) => 'ABCDEF'[Math.floor(i/size)]+(i%size+1);
+function makeParticipantId() {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  const code = Array.from(bytes, byte => byte.toString(16).padStart(2,'0')).join('').toUpperCase();
+  return (pilot ? 'PILOT-' : 'P-') + code;
+}
+function randomize() {
+  const extra = shuffle(conditions);
+  const common = conditions.flatMap(condition=>Array(3).fill(condition));
+  return extra.flatMap(condition=>shuffle([...common,condition]));
+}
+function screen(title, body) {
+  app.innerHTML=`<div class="screen"><div class="trial-head"><small>${index<2?'PRACTICE '+(index+1)+' / 2':'SET '+(setNumber(index))+' / 3 · TRIAL '+(index-1)+' / 30'}</small><progress max="30" value="${Math.max(0,index-2)}" aria-label="Scored trials completed"></progress></div><h2>${title}</h2>${body}</div>`;
+}
+function grid(values,size,interactive=false) {
+  return `<div class="word-grid" style="--grid-size:${size}" aria-label="${size} by ${size} memory grid">`+Array.from({length:size*size},(_,i)=>{
+    const word=values[i]||'';
+    return interactive
+      ? `<button type="button" class="cell ${word?'placed':''}" data-cell="${i}" aria-label="${cellName(i,size)}: ${word||'empty'}">${word||'<span>'+cellName(i,size)+'</span>'}</button>`
+      : `<div class="cell ${word?'lit':''}">${word||'<span>'+cellName(i,size)+'</span>'}</div>`;
+  }).join('')+'</div>';
+}
+document.addEventListener('visibilitychange',()=>{if(running&&document.hidden)interrupted=true;});
+async function parityWindow(duration) {
+  const number=10+Math.floor(Math.random()*90);
+  const expected=number%2?'odd':'even';
+  screen('Odd or even?',`<div class="symbols">${number}</div><div class="parity-actions"><button data-value="odd">Odd <kbd class="key-hint">F</kbd></button><button data-value="even">Even <kbd class="key-hint">J</kbd></button></div>`);
+  const start=performance.now();
+  let response='',rt='';
+  const buttons=app.querySelectorAll('[data-value]');
+  function answer(value) {
+    if(response)return;
+    response=value;
+    rt=Math.round(performance.now()-start);
+    buttons.forEach(button=>button.disabled=true);
+  }
+  function onKey(event) {
+    if(event.repeat)return;
+    const key=event.key.toLowerCase();
+    if(key==='f'||key==='j')answer(key==='f'?'odd':'even');
+  }
+  buttons.forEach(button=>button.onclick=()=>answer(button.dataset.value));
+  document.addEventListener('keydown',onKey);
+  await wait(duration);
+  document.removeEventListener('keydown',onKey);
+  return {number,expected,response,rt_ms:rt,correct:Number(response===expected),window_ms:duration};
+}
+function recall(bank,size) {
+  return new Promise(resolve=>{
+    const placements={};
+    let selected='';
+    screen('Rebuild the grid',`<p class="recall-help">You have ${recallLimitMs/1000} seconds. Choose a word, then a cell. To remove a word, choose its cell with no word selected. When time runs out, the words you placed are submitted.</p>
+      <div class="recall-layout">
+        <div id="recall-grid"></div>
+        <div class="recall-sidebar">
+          <p id="recall-timer" role="timer" aria-live="off"></p>
+          <h3 id="bank-title">Word bank</h3>
+          <div id="bank" class="bank" aria-labelledby="bank-title"></div>
+          <p id="recall-status" aria-live="polite"></p>
+          <button id="submit-recall" disabled>Submit grid</button>
+        </div>
+      </div>`);
+    const start=performance.now();
+    const gridNode=document.querySelector('#recall-grid');
+    const bankNode=document.querySelector('#bank');
+    const submit=document.querySelector('#submit-recall');
+    function update() {
+      gridNode.innerHTML=grid(placements,size,true);
+      bankNode.innerHTML=bank.map(word=>`<button data-word="${word}" aria-pressed="${word===selected}" ${Object.values(placements).includes(word)?'disabled':''}>${word}</button>`).join('');
+      const count=Object.keys(placements).length;
+      document.querySelector('#recall-status').textContent=(selected?'Selected: '+selected+' · ':'')+count+' of '+size+' words placed';
+      submit.disabled=count!==size;
+    }
+    bankNode.onclick=event=>{
+      const word=event.target.closest('[data-word]')?.dataset.word;
+      if(word){selected=selected===word?'':word;update();bankNode.querySelector('[data-word="'+word+'"]')?.focus({preventScroll:true});}
+    };
+    gridNode.onclick=event=>{
+      const position=event.target.closest('[data-cell]')?.dataset.cell;
+      if(position===undefined)return;
+      if(selected){
+        if(placements[position]||Object.keys(placements).length<size){placements[position]=selected;selected='';}
+      }else delete placements[position];
+      update();
+      gridNode.querySelector('[data-cell="'+position+'"]')?.focus({preventScroll:true});
+    };
+    const timer=document.querySelector('#recall-timer');
+    let finished=false;
+    // Ends recall once. A click that lands after the limit counts as a timeout, so
+    // Recall_RT_ms is below the limit for manual submits and exactly the limit for timeouts.
+    function finish(timedOut) {
+      if(finished)return;
+      finished=true;
+      clearInterval(tick);
+      clearTimeout(limit);
+      gridNode.onclick=null;
+      bankNode.onclick=null;
+      submit.disabled=true;
+      const elapsed=Math.round(performance.now()-start);
+      const late=timedOut||elapsed>=recallLimitMs;
+      resolve({placements:{...placements},rt:late?recallLimitMs:elapsed,timedOut:late});
+    }
+    function showTime() {
+      const left=Math.max(0,recallLimitMs-(performance.now()-start));
+      timer.textContent=Math.ceil(left/1000)+' s left';
+      timer.toggleAttribute('data-low',left<=3000);
+    }
+    const tick=setInterval(showTime,200);
+    const limit=setTimeout(()=>finish(true),recallLimitMs);
+    submit.onclick=()=>finish(false);
+    showTime();
+    update();
+  });
+}
+function score(target,placements) {
+  const words=Object.values(target);
+  return {
+    words:Object.values(placements).filter(word=>words.includes(word)).length,
+    cells:Object.keys(placements).filter(cell=>cell in target).length,
+    pairs:Object.entries(placements).filter(([cell,word])=>target[cell]===word).length
+  };
+}
+const describe = (map,size) => Object.entries(map).map(([cell,word])=>cellName(Number(cell),size)+'='+word).join(' | ');
+function trialScore(correct,total) {
+  return `<p class="trial-score" role="status"><strong>${correct} / ${total}</strong><span>Correct word–cell matches</span></p>`;
+}
+async function next() {
+  const c=plan[index];
+  const set=setNumber(index);
+  const size=set+3;
+  const bank=shuffle(nouns).slice(0,size*2);
+  const positions=shuffle(Array.from({length:size*size},(_,i)=>i)).slice(0,size);
+  const target=Object.fromEntries(positions.map((cell,i)=>[cell,bank[i]]));
+  const choices=shuffle(bank);
+  running=true;
+  interrupted=document.hidden;
+  screen('Focus on the cross','<div class="symbols">+</div>');
+  app.scrollIntoView?.({block:'start',behavior:'instant'});
+  await wait(fixationMs);
+  screen('Memorize the words and cells',grid(target,size));
+  const encodingStart=performance.now();
+  await wait(encodingMs);
+  const encoding=Math.round(performance.now()-encodingStart);
+  const parity=[];
+  if(!c.interference)screen('Hold the words and locations in mind','<div class="symbols">+</div>');
+  const delayStart=performance.now();
+  if(c.interference) {
+    for(let offset=0;offset<c.delay;offset+=promptMs) {
+      const remaining=c.delay-(performance.now()-delayStart);
+      if(remaining<=0)break;
+      parity.push(await parityWindow(Math.min(promptMs,remaining)));
+    }
+  }
+  await wait(c.delay-(performance.now()-delayStart));
+  const delay=Math.round(performance.now()-delayStart);
+  const {placements,rt,timedOut}=await recall(choices,size);
+  const result=score(target,placements);
+  running=false;
+  if(index>=2)rows.push([id,index-1,c.name,fixationMs,encodingMs,encoding,c.delay,delay,describe(target,size),choices.join(' | '),describe(placements,size),result.words,result.cells,result.pairs,result.pairs/size,rt,parity.length,parity.filter(x=>x.correct).length,JSON.stringify(parity),Number(interrupted),pilot?'PILOT':'STUDY',set,size,size]);
+  if(index===plan.length-1) {
+    const session={id,intake,rows,mode:pilot?'PILOT':'STUDY',completedAt:new Date().toISOString()};
+    done(session,saveSession(session));
+    return;
+  }
+  const nextMessage=index>=2&&(index-1)%10===0
+    ? `<p>Next is Set ${set+1} with a ${size+1} × ${size+1} grid and ${size+1} words.</p>`
+    : '';
+  const timeUp=timedOut?'<p class="time-up">Time ran out. The words you had placed were scored.</p>':'';
+  screen(index<2?'Practice score':'Trial score',timeUp+trialScore(result.pairs,size)+nextMessage+'<button id="continue">Continue</button>');
+  app.scrollIntoView?.({block:'nearest',behavior:'instant'});
+  document.querySelector('#continue').focus?.({preventScroll:true});
+  document.querySelector('#continue').onclick=()=>{index++;next();};
+}
+function download(name, lines, header = '') {
+  const csv=lines.map(row=>row.map(value=>'"'+String(typeof value==='string'&&/^\s*[=+@-]/.test(value)?"'"+value:value).replaceAll('"','""')+'"').join(',')).join('\r\n');
+  const url=URL.createObjectURL(new Blob(['\uFEFF',header,csv],{type:'text/csv;charset=utf-8'}));
+  const link=document.createElement('a');link.href=url;link.download=name;link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+const sessionPrefix='orbit-courier:completed:v1:';
+const sessionIdPattern=/^(?:P-|PILOT-)[0-9A-F]{32}$/;
+function saveSession(session) {
+  try {
+    localStorage.setItem(sessionPrefix+session.id,JSON.stringify(session));
+    return true;
+  } catch {
+    return false;
+  }
+}
+function showSavedSessions() {
+  const panel=document.querySelector('#saved-sessions');
+  const select=document.querySelector('#saved-session');
+  const open=document.querySelector('#open-session');
+  try {
+    const ids=Object.keys(localStorage).filter(key=>key.startsWith(sessionPrefix))
+      .map(key=>key.slice(sessionPrefix.length))
+      .filter(id=>sessionIdPattern.test(id)&&id.startsWith(pilot?'PILOT-':'P-'));
+    if(!ids.length)return;
+    for(const id of ids.sort()) {
+      const option=document.createElement('option');
+      option.value=id;
+      option.textContent=id;
+      select.append(option);
+    }
+    panel.hidden=false;
+    open.onclick=()=>{
+      try {
+        const session=JSON.parse(localStorage.getItem(sessionPrefix+select.value));
+        if(session?.id===select.value&&session?.rows.length===30) {
+          done(session,true);
+          return;
+        }
+      } catch {
+      }
+      document.querySelector('#saved-status').textContent='This session could not be reopened.';
+    };
+  } catch {
+    // The completion screen offers immediate downloads if browser storage is unavailable.
+  }
+}
+function bindSubmission(session, saved) {
+  const button=document.querySelector('#submit-results');
+  if(!button)return;
+  const status=document.querySelector('#submission-status');
+  button.onclick=async()=>{
+    button.disabled=true;
+    button.textContent='Submitting…';
+    status.dataset.state='pending';
+    status.textContent='Sending your completed session. Keep this page open.';
+    try {
+      const response=await fetch('/api/submit',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({id:session.id,rows:session.rows,mode:session.mode,email:session.intake.email,age:session.intake.age,gender:session.intake.gender,course:session.intake.course,sleep:session.intake.sleep,alertness:session.intake.alertness}),
+        signal:AbortSignal.timeout(45000)
+      });
+      const receipt=await response.json();
+      if(response.status===409&&receipt.code==='duplicate_email'){
+        button.textContent='Already submitted';
+        status.dataset.state='error';
+        status.textContent='A submission already exists for this email address.';
+        return;
+      }
+      if(!response.ok||receipt.ok!==true||receipt.participantId!==session.id)throw new Error('Submission unconfirmed');
+    } catch {
+      button.disabled=false;
+      button.textContent='Retry submission';
+      status.dataset.state='error';
+      if (!saved) document.querySelector('#session-downloads').hidden=false;
+      status.textContent=saved
+        ? 'The study could not confirm your submission. Retry now, or reopen this session from Saved sessions later.'
+        : 'The study could not confirm your submission. Retry or download a backup before closing this page.';
+      return;
+    }
+    button.textContent='Submitted';
+    status.dataset.state='success';
+    status.textContent='Results received by the study. You can close this page.';
+    document.querySelector('#session-downloads').hidden=true;
+    saveSession({...session,submitted:true});
+
+    // ===== THANK-YOU SCREEN (runs only after the server saved the data) =====
+    app.innerHTML=`<div class="screen" style="text-align:center;padding:48px 24px">
+      <h2>Thank you for participating! 🙏</h2>
+      <p>Your responses have been recorded successfully.</p>
+      <p>You can close this tab now.</p>
+    </div>`;
+    app.scrollIntoView?.({block:'start',behavior:'instant'});
+    // ========================================================================
+  };
+}
+function done(session,saved) {
+  const {id,intake,rows,mode,submitted}=session;
+  const valid=rows.filter(r=>!r[19]);
+  const names=rows[0][4]===2500?previousConditionNames:conditions.map(c=>c.name);
+  const groups=names.map(name=>valid.filter(r=>r[2]===name));
+  const average=group=>group.length?group.reduce((sum,r)=>sum+r[14],0)/group.length:'';
+  const parityCount=valid.reduce((sum,r)=>sum+r[16],0);
+  const parityAccuracy=parityCount?valid.reduce((sum,r)=>sum+r[17],0)/parityCount:'';
+  const lastTrial=rows.at(-1);
+  const finalScore=trialScore(lastTrial[13],lastTrial[23]);
+  const exportOnly=mode==='PILOT'||rows[0][4]!==encodingMs;
+  const submission=mode==='PILOT'
+    ? '<p>Pilot session. Download the CSVs to check the results.</p>'
+    : rows[0][4]!==encodingMs
+      ? '<p>This session used the original timings. Download the CSVs to keep it with those sessions.</p>'
+      : submitted
+        ? '<div class="submission"><p data-state="success">Results received by the study.</p></div>'
+        : '<div class="submission"><button type="button" id="submit-results">Submit results</button><p id="submission-status" role="status">Send your completed session to the study.</p></div>';
+  const localSave=saved||submitted ? '' :
+    exportOnly
+      ? '<p role="alert">Download your CSVs before closing this tab.</p>'
+      : '<p role="alert">Keep this page open until your submission is confirmed.</p>';
+  app.innerHTML=`<div class="finish">
+    <h1>Mission complete</h1>
+    <div class="finish-score"><h2>Final trial score</h2>${finalScore}</div>
+    <p>Participant ID <strong class="participant-id">${id}</strong></p>
+    ${localSave}
+    ${submission}
+    <div class="result-actions" id="session-downloads" ${exportOnly?'':'hidden'}>
+      <button id="trials">Download raw results CSV</button>
+      <button id="summary">Download summary CSV</button>
+      <button id="contact">Download contact CSV</button>
+    </div>
+    <button class="return-button" id="return">Back to registration</button>
+  </div>`;
+  app.scrollIntoView?.({block:'start',behavior:'instant'});
+  document.querySelector('#return').onclick=()=>{
+    const received=document.querySelector('#submission-status')?.dataset.state==='success';
+    if(saved||submitted||received||confirm('Leave this page? The browser could not save this session.')) location.reload();
+  };
+  bindSubmission(session, saved);
+  const prefix=id;
+  document.querySelector('#trials').onclick=()=>download(prefix+'_trials.csv',rows.map(formatTrial),trialColumns.join(',')+'\r\n');
+  document.querySelector('#summary').onclick=()=>download(prefix+'_summary.csv',[
+    ['ID','Mode',...names.map(name=>name+' accuracy'),...names.map(name=>'N '+name.toLowerCase()),'Odd/even accuracy','Age','Course','Gender','Hours of sleep','Alertness (1–10)'],
+    [id,mode,...groups.map(average),...groups.map(g=>g.length),parityAccuracy,intake.age,intake.course,intake.gender,intake.sleep,intake.alertness]]);
+  document.querySelector('#contact').onclick=()=>download(prefix+'_contact.csv',[['ID','Email'],[id,intake.email]]);
+}
+
+app.innerHTML=`<div class="entry-hero">
+  <h1>Remember the grid.</h1>
+  <p>Remember the words and their exact grid cells across 30 trials, starting with two practice rounds.</p>
+  ${pilot?'<p><strong>Pilot mode</strong></p>':''}
+</div>
+<div class="entry-columns">
+  <section class="entry-guide" aria-labelledby="guide-title">
+    <div class="sets" aria-label="Trial sets">
+      <div class="set-card"><strong>Set 1 · Trials 1–10</strong><span>4×4 grid · 4 words</span></div>
+      <div class="set-card"><strong>Set 2 · Trials 11–20</strong><span>5×5 grid · 5 words</span></div>
+      <div class="set-card"><strong>Set 3 · Trials 21–30</strong><span>6×6 grid · 6 words</span></div>
+    </div>
+    <h2 id="guide-title">How it works</h2>
+    <ol class="steps" role="list">
+      <li><span class="step-count" aria-hidden="true">1</span><div><strong>Focus</strong><p>Look at the white cross for ${fixationMs.toLocaleString('en-US')} ms.</p></div></li>
+      <li><span class="step-count" aria-hidden="true">2</span><div><strong>Memorize</strong><p>Remember the highlighted words and their cells for ${encodingMs.toLocaleString('en-US')} ms.</p></div></li>
+      <li><span class="step-count" aria-hidden="true">3</span><div><strong>Hold them in mind</strong><p>Wait silently for 2,667 ms or judge numbers every ${promptMs.toLocaleString('en-US')} ms during a 2,667 or 5,333 ms delay. Press <kbd class="step-key">F</kbd> for Odd or <kbd class="step-key">J</kbd> for Even, or use the buttons.</p></div></li>
+      <li><span class="step-count" aria-hidden="true">4</span><div><strong>Rebuild the grid</strong><p>Use the word bank to place the same number of words in their original cells within ${(recallLimitMs/1000).toLocaleString('en-US')} seconds. When time runs out, the words you placed are submitted.</p></div></li>
+    </ol>
+    <p class="participation">Participation is voluntary. You can stop by closing the tab.</p>
+  </section>
+  <section class="registration" aria-labelledby="registration-title">
+    <h2 id="registration-title">Session registration</h2>
+    <p class="registration-intro">Enter your details before practice. Your participant ID is assigned automatically.</p>
+<form id="start" class="intake">
+<label>Age (years) <input name="age" type="number" min="18" max="120" step="1" placeholder="e.g. 21" required></label>
+<label>Gender <select name="gender" required>
+<option value="">Choose your gender</option><option>Female</option><option>Male</option><option>Non-binary</option><option>Prefer not to say</option>
+</select></label>
+<label>Course / major <select id="course" name="course" required>
+<option value="">Choose your course / major</option>
+<option>Psychology</option><option>Computer Science</option><option>Design</option><option>Economics / Business</option>
+<option>Natural Sciences</option><option>Engineering</option><option>Humanities &amp; Social Sciences</option><option value="Other">Other (specify below)</option>
+</select></label>
+<label>Sleep last night (hours) <input name="sleep" type="number" min="0" max="24" step="0.1" required placeholder="e.g. 7.5 hours"></label>
+<label class="full" id="other-field" hidden>Specify course / major <input name="otherCourse" placeholder="e.g. Data Science" maxlength="100" pattern=".*[^ ].*" disabled></label>
+<label class="full">Email address <input name="email" type="email" autocomplete="email" placeholder="e.g. name@example.com" maxlength="254" required></label>
+<label class="full">Current alertness <output id="rating" for="alertness">7 / 10</output>
+<input id="alertness" name="alertness" type="range" min="1" max="10" value="7" step="1">
+<span class="scale"><small>1 · Drowsy</small><small>5 · Neutral</small><small>10 · Peak</small></span></label>
+<label class="full consent"><input required name="consent" type="checkbox"> I am 18 or older and agree to participate.</label>
+<button type="submit" class="full">Start practice →</button>
+<p id="start-status" class="full" role="status"></p></form>
+<p class="privacy-note">Completed sessions save in this browser. After the final trial, select <strong>Submit results</strong> to send your trial results, participant ID, email, age, gender, course, sleep and alertness to the study organizer. The study accepts one submission per email address.</p>
+<details id="saved-sessions" hidden><summary>Saved sessions</summary>
+<label>Participant ID <select id="saved-session"></select></label>
+<button type="button" id="open-session">Open saved session</button>
+<p id="saved-status" role="status"></p></details>
+  </section>
+</div>`;
+showSavedSessions();
+const form=document.querySelector('#start');
+const course=document.querySelector('#course');
+const otherField=document.querySelector('#other-field');
+course.onchange=()=>{
+  const isOther=course.value==='Other';
+  const input=otherField.querySelector('input');
+  otherField.hidden=!isOther;
+  input.disabled=!isOther;
+  input.required=isOther;
+};
+document.querySelector('#alertness').oninput=event=>{
+  document.querySelector('#rating').value=event.target.value+' / 10';
+};
+// Ask the backend whether this email already submitted. Network problems don't block the start:
+// the backend repeats the check when results are submitted.
+async function emailAlreadySubmitted(email) {
+  if(pilot)return false;
+  try {
+    const response=await fetch('/api/check-email',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email}),
+      signal:AbortSignal.timeout(8000)
+    });
+    if(!response.ok)return false;
+    return (await response.json()).exists===true;
+  } catch {
+    return false;
+  }
+}
+form.onsubmit = async event => {
+  event.preventDefault();
+  const fields=new FormData(form);
+  const specified=String(fields.get('otherCourse') ?? '').trim();
+  if(fields.get('course')==='Other' && !specified) return;
+  const startButton=form.querySelector('button[type="submit"]');
+  const startStatus=document.querySelector('#start-status');
+  startButton.disabled=true;
+  startStatus.textContent='';
+  if(await emailAlreadySubmitted(String(fields.get('email')))) {
+    startButton.disabled=false;
+    startStatus.textContent='This email address has already completed the study. Each person can take part once.';
+    return;
+  }
+  id=makeParticipantId();
+  intake={
+    age:Number(fields.get('age')),
+    course:fields.get('course')==='Other' ? specified : fields.get('course'),
+    gender:fields.get('gender'),
+    email:fields.get('email'),
+    sleep:Number(fields.get('sleep')),
+    alertness:Number(fields.get('alertness'))
+  };
+  plan=[conditions[0],conditions[1],...randomize()];
+  next();
+};
+</script>
+</html>

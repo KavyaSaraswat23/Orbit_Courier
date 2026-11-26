@@ -1,0 +1,16 @@
+{
+  "name": "orbit-courier-backend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },  
+  "dependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
